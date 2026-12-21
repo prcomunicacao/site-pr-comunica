@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Links | PR Comunica · Priscila Raabe</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Priscila Raabe, jornalista e estrategista de marca. DCC, MAR e soluções para empresas e instituições.">
+<meta name="theme-color" content="#F8F4EC">
+<link rel="icon" href="/img/monograma.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/favicon.png">
+<link rel="preload" href="/fontes/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fontes/quicksand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/img/links-foto.webp" fetchpriority="high">
+<style>
+@font-face{font-family:"Cormorant Garamond";src:url(/fontes/cormorant.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(/fontes/cormorant-italico.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:Quicksand;src:url(/fontes/quicksand.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{
+  --marfim:#F8F4EC;--azul:#003440;--salvia:#AFC3A0;--dourado:#C9A878;--areia:#F1E8D8;
+  --serifa:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --texto:Quicksand,"Segoe UI",system-ui,sans-serif;
+  --suave:cubic-bezier(.22,.61,.36,1);
+  --foto:min(116px,30vw);--margem:20px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--marfim);color:var(--azul);font:500 17px/1.55 var(--texto);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--azul);outline-offset:4px;border-radius:8px}
+
+.pagina{position:relative;max-width:480px;margin:0 auto;padding:22px var(--margem) 28px}
+.percurso{position:relative;padding-left:26px;--trilho:8px}
+
+/* O fio: desenhado pelo script, desce pela faixa da esquerda, por fora dos cartões */
+.fio,.fio-nos{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.fio{z-index:0}
+.fio-nos{z-index:2}
+.fio .base{fill:none;stroke:rgba(201,168,120,.2);stroke-width:1}
+.fio .traco{fill:none;stroke:var(--dourado);stroke-width:1.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.fio-nos .no{fill:var(--marfim);stroke:var(--dourado);stroke-width:1.1;transform-box:fill-box;transform-origin:center;transition:fill .5s var(--suave),transform .5s var(--suave)}
+.fio-nos .no.aceso{fill:var(--dourado);transform:scale(1.12)}
+.fio-nos .ponta{fill:var(--dourado);filter:drop-shadow(0 0 3px rgba(201,168,120,.85))}
+.fio-nos .ponta.fim{opacity:0;transition:opacity .6s}
+
+/* Topo */
+.topo{position:relative;z-index:1;display:flex;gap:16px;align-items:center}
+.topo-foto{flex:none;width:var(--foto);height:calc(var(--foto) * 1.25);border-radius:58px 58px 18px 18px;overflow:hidden;background:var(--areia)}
+.topo-foto img{width:100%;height:100%;object-fit:cover}
+.topo-texto{min-width:0}
+.nome{font-family:var(--serifa);font-weight:500;font-size:2rem;line-height:1;margin:0 0 6px;letter-spacing:-.01em}
+.funcao{font-size:.9rem;line-height:1.35;margin:0 0 10px;color:rgba(0,52,64,.82)}
+.frase{font-family:var(--serifa);font-size:min(1.08rem,4.7vw);line-height:1.22;margin:0;text-wrap:balance}
+.frase em{font-style:italic}
+
+/* Cartões */
+.cartoes{position:relative;z-index:1;display:grid;gap:22px;margin-top:26px}
+.cartao{position:relative;display:block;text-decoration:none;border-radius:22px 72px 22px 22px;transition:transform .6s var(--suave)}
+.cartao-imagem,.cartao-corpo{display:block}
+.cartao-imagem{overflow:hidden;border-top-left-radius:inherit;border-top-right-radius:inherit;aspect-ratio:16/7}
+.cartao-imagem img{width:100%;height:100%;object-fit:cover}
+.cartao-corpo{padding:15px 18px 18px}
+.etiqueta{display:block;font-size:.7rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:6px}
+.cartao-texto{display:block;font-family:var(--serifa);font-weight:500;font-size:1.24rem;line-height:1.15;margin-bottom:14px;text-wrap:pretty}
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:46px;padding:.6em 1.3em;border-radius:999px;font:700 .92rem/1.2 var(--texto);text-wrap:balance}
+.botao::after{content:"→";font-weight:600;transition:transform .4s var(--suave)}
+.cartao:hover .botao::after,.cartao:focus-visible .botao::after{transform:translateX(4px)}
+.cartao:active{transform:scale(.985)}
+
+.cartao-dcc{background:var(--areia)}
+.cartao-dcc .cartao-imagem{aspect-ratio:16/10}
+.cartao-dcc .cartao-texto{font-size:1.42rem}
+.cartao-dcc .botao{background:var(--azul);color:var(--marfim);width:100%}
+
+.cartao-mar{background:var(--azul);color:var(--marfim);border-radius:72px 22px 22px 22px}
+.cartao-mar .etiqueta{color:var(--dourado)}
+.cartao-mar .botao{background:var(--marfim);color:var(--azul)}
+.cartao-mar:focus-visible{outline-color:var(--dourado)}
+
+.cartao-empresa{background:var(--salvia)}
+.cartao-empresa .cartao-imagem img{object-position:50% 30%}
+.cartao-empresa .botao{border:1.5px solid var(--azul)}
+
+.whats{position:relative;z-index:1;display:flex;align-items:center;gap:12px;min-height:48px;margin:22px 0 0 -26px;text-decoration:none;font-size:.98rem}
+.whats-ponto{flex:none;width:26px;display:flex;padding-left:4.5px}
+.whats-ponto span{width:7px;height:7px;border-radius:50%;background:var(--dourado)}
+.cartao-empresa .cartao-texto{font-size:min(1.16rem,4.8vw)}
+.whats-texto{line-height:1.4}
+.whats strong{display:block;font-weight:700;text-decoration:underline;text-decoration-color:var(--dourado);text-decoration-thickness:1.5px;text-underline-offset:4px}
+
+.rodape{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(0,52,64,.12);font-size:.78rem;letter-spacing:.04em;color:rgba(0,52,64,.75);text-align:center}
+.rodape img{width:38px;height:auto}
+.rodape-linha{white-space:nowrap}
+
+/* Entrada suave: o conteúdo já está visível; só ganha movimento se o navegador animar */
+@media (prefers-reduced-motion:no-preference){
+  .cartoes>*,.whats{animation:subir .9s var(--suave) both}
+  .cartoes>:nth-child(1){animation-delay:.1s}
+  .cartoes>:nth-child(2){animation-delay:.22s}
+  .cartoes>:nth-child(3){animation-delay:.34s}
+  .whats{animation-delay:.46s}
+}
+@keyframes subir{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cartao,.botao::after,.fio-nos circle{transition:none}}
+
+@media (min-width:600px){
+  .pagina{padding-top:48px;padding-bottom:40px}
+  .cartao:hover{transform:translateY(-3px)}
+}
+</style>
+</head>
+<body>
+<main class="pagina">
+  <div class="percurso">
+    <svg class="fio" aria-hidden="true" focusable="false"><path class="base"/><path class="traco" pathLength="1"/></svg>
+    <svg class="fio-nos" aria-hidden="true" focusable="false"></svg>
+
+    <header class="topo">
+      <div class="topo-foto">
+        <img src="/img/links-foto.webp" width="320" height="400" alt="Priscila Raabe sorrindo, de blusa branca.">
+      </div>
+      <div class="topo-texto">
+        <h1 class="nome">Priscila Raabe</h1>
+        <p class="funcao">Jornalista e estrategista de&nbsp;marca</p>
+        <p class="frase">Mostro a empresas o&nbsp;que elas têm de único e como comunicar isso com <em>sensibilidade estratégica.</em></p>
+      </div>
+    </header>
+
+    <nav class="cartoes" aria-label="Links">
+      <a class="cartao cartao-dcc" href="https://dcc.prcomunica.com.br">
+        <span class="cartao-imagem"><img src="/img/dcc-sacola-640.webp" srcset="/img/dcc-sacola-640.webp 640w, /img/dcc-sacola-1100.webp 1100w" sizes="(min-width: 480px) 420px, 85vw" width="640" height="400" alt="Bússola dourada ligada por um fio de luz a uma sacola de presente aberta e brilhante, de onde sai um avião de papel, sobre fundo azul."></span>
+        <span class="cartao-corpo">
+          <span class="etiqueta">DCC - Desafio Campanha que Conecta</span>
+          <span class="cartao-texto">Crie em 10 dias uma campanha que só a sua marca poderia fazer.</span>
+          <span class="botao">Quero conhecer o DCC</span>
+        </span>
+      </a>
+
+      <a class="cartao cartao-mar" href="https://mar.prcomunica.com.br">
+        <span class="cartao-imagem"><img src="/img/mar-ostra-700.webp" width="700" height="394" loading="lazy" alt="Concha aberta com uma pérola no fundo do mar, iluminada por raios de luz."></span>
+        <span class="cartao-corpo">
+          <span class="etiqueta">MAR - Método Alma Revelada</span>
+          <span class="cartao-texto">Em 10 encontros individuais, a sua marca passa a mostrar o valor que você já entrega.</span>
+          <span class="botao">Quero conhecer o MAR</span>
+        </span>
+      </a>
+
+      <a class="cartao cartao-empresa" href="/#empresa">
+        <span class="cartao-imagem"><img src="/img/links-empresas.webp" width="640" height="280" loading="lazy" alt="Priscila sorrindo, de blazer verde, diante de uma parede com folhagens."></span>
+        <span class="cartao-corpo">
+          <span class="etiqueta">Para empresas e instituições</span>
+          <span class="cartao-texto">Comunicação institucional, palestras,<br> vídeos e soluções com&nbsp;IA.</span>
+          <span class="botao">Ver como posso ajudar</span>
+        </span>
+      </a>
+    </nav>
+
+    <a class="whats" href="https://wa.me/5519936207056?text=Oi%2C%20Priscila!%20Vim%20pelo%20Instagram%20e%20fiquei%20com%20uma%20d%C3%BAvida.">
+      <span class="whats-ponto" aria-hidden="true"><span></span></span>
+      <span class="whats-texto">Ficou em dúvida? <strong>Fala comigo no&nbsp;WhatsApp.</strong></span>
+    </a>
+  </div>
+
+  <footer class="rodape">
+    <img src="/img/monograma.svg" width="38" height="38" alt="PR Comunica">
+    <span class="rodape-linha">Comunicação estratégica · Campanhas · Branding</span>
+  </footer>
+</main>
+
+<script>
+/* O fio sai da lateral da foto e desce reto pela faixa da esquerda, por fora dos cartões.
+   Ele se desenha quando a página abre e acompanha a rolagem, com um brilho na ponta. */
+(function () {
+  var per = document.querySelector('.percurso');
+  var svg = per.querySelector('.fio'), base = svg.querySelector('.base'), traco = svg.querySelector('.traco');
+  var nos = per.querySelector('.fio-nos');
+  if (!traco.getTotalLength) return;
+  var parado = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NS = 'http://www.w3.org/2000/svg';
+  var total = 1, yIni = 0, yFim = 0, xT = 8, marcos = [], ponta = null;
+  var visto = 0, alvo = 0, rodando = false;
+  var n = function (v) { return Math.round(v * 10) / 10; };
+  function rel(el) {
+    var a = el.getBoundingClientRect(), b = per.getBoundingClientRect();
+    return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height };
+  }
+
+  function tracar() {
+    var W = per.offsetWidth, H = per.offsetHeight;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    nos.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var foto = rel(per.querySelector('.topo-foto'));
+    var fim = rel(per.querySelector('.whats-ponto span'));
+    xT = fim.x + fim.w / 2;
+    var r = 10, ym = foto.y + foto.h * 0.55;
+    yIni = ym; yFim = fim.y + fim.h / 2;
+    var d = 'M' + n(foto.x) + ' ' + n(ym) + ' L' + n(xT + r) + ' ' + n(ym) +
+      ' Q' + n(xT) + ' ' + n(ym) + ' ' + n(xT) + ' ' + n(ym + r) + ' L' + n(xT) + ' ' + n(yFim);
+    base.setAttribute('d', d); traco.setAttribute('d', d);
+    total = traco.getTotalLength();
+    nos.innerHTML = '';
+    marcos = [].map.call(per.querySelectorAll('.cartao'), function (c) {
+      var y = rel(c).y + 26;
+      var el = document.createElementNS(NS, 'circle');
+      el.setAttribute('class', 'no'); el.setAttribute('cx', n(xT)); el.setAttribute('cy', n(y)); el.setAttribute('r', 3);
+      nos.appendChild(el);
+      return { el: el, f: fracao(y) };
+    });
+    ponta = document.createElementNS(NS, 'circle');
+    ponta.setAttribute('class', 'ponta'); ponta.setAttribute('r', 2.3);
+    nos.appendChild(ponta);
+    pintar();
+  }
+
+  // Fração do fio até a altura y (o trecho de cima é curto e quase reto)
+  function fracao(y) {
+    var inicio = total - (yFim - yIni);
+    if (y <= yIni) return 0;
+    return Math.min(1, (inicio + Math.min(y, yFim) - yIni) / total);
+  }
+
+  function medir() {
+    var limite = window.innerHeight * 0.88 - per.getBoundingClientRect().top;
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) limite = 1e6;
+    alvo = fracao(limite); // desce e também volta quando a pessoa sobe
+    if (parado) { visto = alvo; pintar(); return; }
+    if (!rodando) { rodando = true; requestAnimationFrame(passo); }
+  }
+
+  function passo() {
+    var dif = alvo - visto, p = dif * 0.07;
+    if (Math.abs(p) < 0.0015) p = (dif < 0 ? -1 : 1) * Math.min(Math.abs(dif), 0.0015);
+    visto += p;
+    if (Math.abs(alvo - visto) < 0.0005) { visto = alvo; rodando = false; }
+    pintar();
+    if (rodando) requestAnimationFrame(passo);
+  }
+
+  function pintar() {
+    traco.style.strokeDashoffset = 1 - visto;
+    marcos.forEach(function (m) { m.el.classList.toggle('aceso', visto >= m.f - 0.002); });
+    if (ponta) {
+      var p = traco.getPointAtLength(total * visto);
+      ponta.setAttribute('cx', n(p.x)); ponta.setAttribute('cy', n(p.y));
+      ponta.classList.toggle('fim', visto <= 0 || visto >= 0.999 || parado);
+    }
+  }
+
+  function iniciar() { tracar(); medir(); }
+  iniciar();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(iniciar);
+  window.addEventListener('load', iniciar);
+  setTimeout(iniciar, 1100); // depois que os cartões terminam de subir
+  window.addEventListener('scroll', medir, { passive: true });
+  var espera;
+  window.addEventListener('resize', function () { clearTimeout(espera); espera = setTimeout(iniciar, 150); });
+})();
+</script>
+</body>
+</html>
