@@ -350,7 +350,8 @@ address{font-style:normal}
   .frase-palco{padding:3.5rem 0 2rem}
   .olhar-texto .titulo{max-width:none}
   .abertura{padding-top:calc(var(--topo) + .4rem)}
-  .abertura-foto img{object-position:50% 78%}
+  /* Começa logo acima do cabelo, com pouca parede, em qualquer altura de tela */
+  .abertura-foto img{object-position:50% min(0px, max(-21vw, calc(max(50svh, 330px) - 129vw)))}
 }
 
 @media (max-width:1420px){.rodape .direitos{display:none}}
