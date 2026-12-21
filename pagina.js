@@ -26,6 +26,10 @@
   });
   menuCel.addEventListener('click', function (e) { if (e.target.closest('a')) fecharMenu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menuCel.hidden) fecharMenu(true); });
+  // Toque fora do painel fecha o menu
+  document.addEventListener('click', function (e) {
+    if (!menuCel.hidden && !menuCel.contains(e.target) && !abrir.contains(e.target)) fecharMenu(false);
+  });
 
   function marcarTopo() { topo.classList.toggle('rolado', window.scrollY > 24); }
   window.addEventListener('scroll', marcarTopo, { passive: true });
