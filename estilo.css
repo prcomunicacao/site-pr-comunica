@@ -346,6 +346,8 @@ address{font-style:normal}
   .quem-texto p{order:2}
   .frase-palco{padding:3.5rem 0 2rem}
   .olhar-texto .titulo{max-width:none}
+  .abertura{padding-top:calc(var(--topo) + .4rem)}
+  .abertura-foto img{object-position:50% 48%}
 }
 
 @media (max-width:1420px){.rodape .direitos{display:none}}
