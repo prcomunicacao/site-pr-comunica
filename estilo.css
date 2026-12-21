@@ -112,7 +112,7 @@ address{font-style:normal}
   order:-1;width:86vw;height:50svh;min-height:330px;margin:0 calc(var(--lado) * -1) 2rem auto;
   border-radius:46% 0 0 30% / 26% 0 0 18%;
 }
-.abertura-foto img{object-position:50% 18%}
+.abertura-foto img{object-position:50% 60%}
 .abertura-intro{font-size:1.06em;max-width:46ch;margin-top:1.8rem;color:var(--azul-suave)}
 .abertura-texto{container-type:inline-size}
 .abertura-titulo{max-width:none;white-space:nowrap;font-size:min(5.6rem,10.6cqi)}
@@ -350,7 +350,7 @@ address{font-style:normal}
   .frase-palco{padding:3.5rem 0 2rem}
   .olhar-texto .titulo{max-width:none}
   .abertura{padding-top:calc(var(--topo) + .4rem)}
-  .abertura-foto img{object-position:50% 48%}
+  .abertura-foto img{object-position:50% 78%}
 }
 
 @media (max-width:1420px){.rodape .direitos{display:none}}
