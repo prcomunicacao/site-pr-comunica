@@ -27,6 +27,7 @@ body{
 }
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
+p,li,address{text-wrap:pretty}
 p{margin:0 0 1.05em;max-width:62ch}
 strong{font-weight:650}
 h1,h2,h3{margin:0;font-weight:500}
