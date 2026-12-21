@@ -345,6 +345,7 @@ address{font-style:normal}
   .quem-foto{order:1;margin-bottom:2rem;width:100%;margin-right:0;aspect-ratio:4/4.4}
   .quem-texto p{order:2}
   .frase-palco{padding:3.5rem 0 2rem}
+  .olhar-texto .titulo{max-width:none}
 }
 
 @media (max-width:1420px){.rodape .direitos{display:none}}
