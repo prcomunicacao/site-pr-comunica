@@ -1,0 +1,350 @@
+@font-face{font-family:"Cormorant Garamond";src:url(fontes/cormorant.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(fontes/cormorant-italico.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:Quicksand;src:url(fontes/quicksand.woff2) format("woff2");font-weight:300 700;font-display:swap}
+
+:root{
+  --marfim:#F8F4EC; --azul:#003440; --salvia:#AFC3A0; --dourado:#C9A878;
+  --azul-suave:rgba(0,52,64,.8);
+  --areia:#F1E8D8;               /* marfim com um toque de dourado */
+  --salvia-clara:#E3E9D9;        /* sálvia misturada ao marfim */
+  --serifa:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --texto:Quicksand,"Segoe UI",system-ui,sans-serif;
+  --borda:clamp(24px,5vw,72px);
+  --lado:max(var(--borda),calc((100vw - 1260px) / 2));
+  --topo:76px;
+  --suave:cubic-bezier(.22,.61,.36,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--topo)}
+html:not(.lenis){scroll-behavior:smooth}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{
+  margin:0;background:var(--marfim);color:var(--azul);
+  font-family:var(--texto);font-size:clamp(17px,.95rem + .25vw,19px);line-height:1.65;font-weight:450;
+  overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+p{margin:0 0 1.05em;max-width:62ch}
+strong{font-weight:650}
+h1,h2,h3{margin:0;font-weight:500}
+figure{margin:0}
+address{font-style:normal}
+:focus-visible{outline:2px solid var(--azul);outline-offset:4px;border-radius:6px}
+
+.pular{position:absolute;left:12px;top:-60px;z-index:100;background:var(--azul);color:var(--marfim);padding:.7em 1.2em;border-radius:999px;text-decoration:none}
+.pular:focus{top:12px}
+
+/* ---------- Tipografia ---------- */
+.titulo{font-family:var(--serifa);font-weight:500;line-height:1.02;letter-spacing:-.012em;color:var(--azul);text-wrap:balance}
+.titulo em{font-style:italic;font-weight:400}
+.titulo-1{font-size:clamp(2.75rem,1.4rem + 5.2vw,6.3rem)}
+.titulo-2{font-size:clamp(2.6rem,1.4rem + 3.6vw,4.8rem)}
+.sobretitulo{display:inline-flex;align-items:center;gap:.9em;font-family:var(--texto);font-size:clamp(.92rem,.85rem + .2vw,1.05rem);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--azul);margin:0 0 1.5rem}
+.sobretitulo::before{content:"";width:2.4rem;height:1.5px;background:var(--dourado);flex:none}
+.sobretitulo em{font-style:normal}
+.palavra{display:inline-block;will-change:transform,opacity}
+
+/* ---------- Botões ---------- */
+.botao{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:50px;
+  padding:.85em 1.55em;border-radius:999px;font-family:var(--texto);font-weight:600;font-size:.95rem;line-height:1.25;
+  text-decoration:none;text-align:center;transition:background-color .5s var(--suave),color .5s var(--suave),border-color .5s var(--suave),transform .5s var(--suave);
+}
+.botao-cheio{background:var(--azul);color:var(--marfim)}
+.botao-cheio:hover{background:#0b4a58}
+.botao-linha{border:1.5px solid var(--azul);color:var(--azul)}
+.botao-linha:hover{background:rgba(0,52,64,.06)}
+.botao-claro{background:var(--marfim);color:var(--azul)}
+.botao-claro:hover{background:#fff}
+.botao-claro:focus-visible{outline-color:var(--marfim)}
+.botao-pequeno{min-height:42px;padding:.6em 1.25em;font-size:.88rem}
+.botoes{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+
+/* ---------- Menu ---------- */
+.topo{
+  position:fixed;inset:0 0 auto;z-index:50;height:var(--topo);padding:0 var(--lado);
+  display:flex;align-items:center;gap:2rem;transition:background-color .6s var(--suave),box-shadow .6s var(--suave);
+}
+.topo.rolado{background:rgba(248,244,236,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(0,52,64,.06)}
+.topo-marca{display:block;width:44px;height:44px;margin-right:auto;border-radius:8px}
+.topo-marca img{width:44px;height:44px}
+.topo-nav{display:flex;gap:2rem}
+.topo-nav a{text-decoration:none;font-weight:600;font-size:.92rem;padding:.4em 0;background:linear-gradient(var(--azul),var(--azul)) 0 100%/0 1px no-repeat;transition:background-size .6s var(--suave)}
+.topo-nav a:hover{background-size:100% 1px}
+.topo-abrir{display:none;align-items:center;gap:.6rem;border:0;background:none;color:var(--azul);font:600 .92rem var(--texto);padding:.6rem 0;cursor:pointer;min-height:44px}
+.topo-abrir-linhas{display:grid;gap:6px;width:22px}
+.topo-abrir-linhas span{height:1.5px;background:currentColor;transition:transform .5s var(--suave)}
+.topo-abrir[aria-expanded="true"] .topo-abrir-linhas span:first-child{transform:translateY(3.75px) rotate(45deg)}
+.topo-abrir[aria-expanded="true"] .topo-abrir-linhas span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+
+.menu-celular{
+  position:fixed;inset:0;z-index:40;background:var(--marfim);padding:calc(var(--topo) + 8vh) var(--lado) 3rem;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.menu-celular[hidden]{display:none}
+.menu-celular nav{display:grid;gap:1.4rem}
+.menu-celular nav a{font-family:var(--serifa);font-size:2.6rem;line-height:1.05;text-decoration:none}
+.menu-celular .botao{align-self:flex-start}
+
+/* ---------- Estrutura comum ---------- */
+.secao{position:relative}
+.fio{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.fio path{fill:none;stroke:var(--dourado);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fio .fio-trilha{stroke:var(--salvia);stroke-width:1.5;opacity:.6}
+.fio .fio-luz{stroke:#F0CF94;stroke-width:9;opacity:.8}
+.fio-fim{fill:var(--dourado)}
+.marcos circle{fill:var(--marfim);stroke:var(--dourado);stroke-width:1.5;transition:fill .6s var(--suave)}
+.marcos circle.aceso{fill:var(--dourado)}
+.aviao,.perola{opacity:0}
+.curva{position:absolute;z-index:0;fill:var(--salvia);pointer-events:none}
+.moldura{position:relative;overflow:hidden;z-index:2;background:var(--salvia-clara)}
+.moldura img{width:100%;height:100%;object-fit:cover}
+.abertura-texto,.marca-cabeca,.janelas,.empresa-cabeca,.trilho,.olhar-grade,.numeros,.olhar-case,.frase-palco,.quem-grade,.convite-grade{position:relative;z-index:3}
+
+/* ---------- 1. Abertura ---------- */
+.abertura{min-height:100svh;padding:calc(var(--topo) + 2rem) var(--lado) 2rem;display:flex;flex-direction:column}
+.abertura-foto{
+  order:-1;width:86vw;height:50svh;min-height:330px;margin:0 calc(var(--lado) * -1) 2rem auto;
+  border-radius:46% 0 0 30% / 26% 0 0 18%;
+}
+.abertura-foto img{object-position:50% 18%}
+.abertura-intro{font-size:1.06em;max-width:46ch;margin-top:1.8rem;color:var(--azul-suave)}
+.abertura-texto{container-type:inline-size}
+.abertura-titulo{max-width:none;white-space:nowrap;font-size:min(5.6rem,10.6cqi)}
+.curva-abertura{width:min(70vw,620px);left:-18vw;bottom:-14vw;opacity:.42}
+
+/* ---------- 2. Para a sua marca ---------- */
+.marca{padding:1rem var(--lado) 3rem;overflow-x:clip;--faixa:3rem}
+.marca-cabeca{max-width:40rem;margin:0 auto;text-align:center;padding:var(--faixa) 0}
+.marca-cabeca::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--azul)}
+.marca-cabeca .titulo,.marca-cabeca .sobretitulo{color:var(--marfim)}
+.marca-cabeca .titulo{margin-bottom:0}
+.janelas{display:flex;flex-direction:column;gap:3.5rem;margin-top:4rem}
+.janela{position:relative;z-index:2;border-radius:28px 96px 28px 28px;overflow:hidden;display:flex;flex-direction:column}
+.janela-imagem{position:relative;overflow:hidden}
+.janela-imagem img{width:100%;height:100%;object-fit:cover}
+.janela-dcc{background:var(--areia)}
+.janela-dcc .janela-imagem{aspect-ratio:16/10}
+.janela-mar{background:var(--azul);color:var(--marfim);border-radius:96px 28px 28px 28px}
+.no-fio{fill:var(--marfim);stroke:var(--dourado);stroke-width:1.5;transition:fill .6s var(--suave)}
+.no-fio.aceso{fill:var(--dourado)}
+.janela-mar .janela-imagem{aspect-ratio:16/10}
+.janela-texto{flex:1;padding:2rem clamp(1.4rem,3vw,2.6rem) 2.4rem;display:flex;flex-direction:column;align-items:flex-start}
+.janela-nome{font-family:var(--texto);font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1rem}
+.janela-frase{font-family:var(--serifa);font-size:clamp(1.6rem,1.1rem + 1.3vw,2.2rem);line-height:1.12;font-weight:500;margin-bottom:1.1rem;max-width:24ch}
+.janela-texto .botao{margin-top:auto}
+.janela-texto p:last-of-type{margin-bottom:1.8rem}
+.janela-mar .janela-texto p{color:rgba(248,244,236,.9)}
+.janela-mar .janela-frase{color:var(--marfim)!important}
+.fio-ramos{z-index:4}
+
+/* Água: luz que se move devagar sobre a imagem do MAR */
+.agua::before,.agua::after{content:"";position:absolute;inset:-30%;pointer-events:none;mix-blend-mode:soft-light}
+.agua::before{background:radial-gradient(40% 30% at 30% 30%,rgba(248,244,236,.55),transparent 70%),radial-gradient(30% 22% at 70% 60%,rgba(201,168,120,.45),transparent 70%);animation:agua-a 16s ease-in-out infinite alternate}
+.agua::after{background:radial-gradient(26% 20% at 60% 25%,rgba(248,244,236,.45),transparent 70%),radial-gradient(34% 26% at 25% 75%,rgba(175,195,160,.35),transparent 70%);animation:agua-b 21s ease-in-out infinite alternate}
+@keyframes agua-a{to{transform:translate3d(8%,6%,0) scale(1.08)}}
+@keyframes agua-b{to{transform:translate3d(-7%,-5%,0) scale(1.1)}}
+
+/* ---------- 3. Para a sua empresa ---------- */
+.empresa{padding:3rem 0 0}
+.empresa-palco{position:relative}
+.empresa-cabeca{padding:0 var(--lado);margin-bottom:3rem}
+.trilho{display:flex;flex-direction:column;gap:3.5rem;padding:0 var(--lado)}
+.painel{display:grid;gap:2rem;align-items:start}
+.painel-foto{aspect-ratio:4/5;width:100%;max-width:520px}
+.painel-nome{font-family:var(--serifa);font-size:clamp(2rem,1.4rem + 1.6vw,2.7rem);line-height:1.05;margin-bottom:1rem}
+.painel-sub{font-weight:600;margin-bottom:1rem}
+.painel-texto .botao{margin-top:.6rem}
+.campo-salvia{background:var(--salvia);border-radius:24px 80px 24px 24px;padding:clamp(1.6rem,3vw,2.4rem)}
+.campo-salvia p:last-child{margin-bottom:0}
+.temas{list-style:none;margin:0;padding:0;display:grid;gap:1.4rem}
+.temas li{padding-top:1.1rem;border-top:1px solid rgba(0,52,64,.18);max-width:44ch}
+.temas strong{display:block;font-family:var(--serifa);font-size:1.45rem;line-height:1.15;font-weight:600;margin-bottom:.3rem}
+.painel-institucional .painel-foto{border-radius:44% 44% 22px 22px / 30% 30% 22px 22px}
+.painel-palestras .painel-foto{border-radius:22px 90px 22px 90px}
+.painel-videos .painel-foto{border-radius:44% 44% 22px 22px / 30% 30% 22px 22px}
+.painel-ia .painel-foto{border-radius:22px 90px 22px 90px}
+.painel-videos .painel-foto img{object-position:80% 12%}
+.linha-tempo{display:none}
+
+/* Celular e tablet: deslizar com o dedo */
+.modo-deslizar .trilho{
+  flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:1.25rem;scroll-padding:0 var(--lado);
+  padding-bottom:1.5rem;scrollbar-width:none;overscroll-behavior-x:contain;
+}
+.modo-deslizar .trilho::-webkit-scrollbar{display:none}
+.modo-deslizar .painel{flex:0 0 min(84vw,560px);scroll-snap-align:start;align-content:start}
+.modo-deslizar .painel-foto{order:-1;max-height:52svh;aspect-ratio:4/4.4}
+.modo-deslizar .painel-palestras .painel-foto{order:-1}
+.modo-deslizar .linha-tempo{display:block;position:relative;margin:1rem var(--lado) 0;height:2px;background:rgba(175,195,160,.6);border-radius:2px;overflow:hidden}
+.modo-deslizar .linha-tempo span{position:absolute;inset:0;background:var(--dourado);transform-origin:0 50%;transform:scaleX(.25)}
+
+/* Computador: galeria fixa que corre para o lado */
+.modo-galeria.empresa{padding:0}
+.modo-galeria .empresa-palco{height:100svh;display:grid;grid-template-rows:1fr 70px;padding-top:calc(var(--topo) + .6rem);overflow:hidden}
+.modo-galeria .empresa-cabeca{position:absolute;z-index:3;left:0;top:calc(var(--topo) + .6rem);bottom:70px;width:calc(var(--lado) + min(25vw,22rem));display:flex;flex-direction:column;justify-content:center;align-items:flex-start;margin:0}
+.modo-galeria .empresa-cabeca .titulo{font-size:clamp(2.6rem,1.2rem + 3vw,4.4rem);max-width:8ch}
+.modo-galeria .trilho{flex-direction:row;gap:7vw;width:max-content;padding:0 10vw 0 calc(var(--lado) + min(25vw,22rem) + 5vw);align-items:center;height:100%;min-height:0}
+.modo-galeria .painel{display:flex;gap:3vw;align-items:center;height:100%;max-height:600px}
+.modo-galeria .painel-foto{height:min(100%,540px);width:auto;aspect-ratio:3/4;flex:none;max-width:none}
+.modo-galeria .painel p{font-size:17px;line-height:1.56}
+.modo-galeria .painel-texto{width:min(29rem,32vw);flex:none}
+.modo-galeria .campo-salvia{width:min(22rem,23vw);flex:none;align-self:center}
+.modo-galeria .painel-palestras .painel-texto{width:min(21rem,22vw)}
+.modo-galeria .temas{grid-template-columns:repeat(2,min(17rem,18vw));gap:1.4rem 2.2rem;flex:none}
+.modo-galeria .temas li{font-size:16px;line-height:1.5}
+.modo-galeria .temas strong{font-size:1.3rem}
+.modo-galeria .painel-palestras .painel-foto{height:min(80%,460px)}
+.modo-galeria .painel-videos .painel-foto{aspect-ratio:690/1020}
+.modo-galeria .painel-ia .painel-foto{height:min(90%,520px)}
+
+/* Lista (telas baixas e movimento reduzido) */
+.modo-lista .painel{border-top:1px solid rgba(0,52,64,.14);padding-top:3rem}
+.modo-lista .painel-foto{max-width:420px;order:-1}
+
+/* ---------- 4. Sensibilidade estratégica ---------- */
+.olhar{padding:4.5rem var(--lado) 1.5rem;margin:3.5rem 0 0;background:var(--azul);color:var(--marfim);border-radius:clamp(56px,9vw,150px) 0 clamp(56px,9vw,150px) 0;overflow:clip}
+.olhar .titulo,.olhar .sobretitulo,.olhar .frase-final,.olhar strong{color:var(--marfim)}
+.olhar .curva path{fill:var(--salvia);opacity:.16}
+.olhar-grade{display:flex;flex-direction:column;gap:3rem}
+.olhar-texto .titulo{margin-bottom:2rem;max-width:14ch}
+.olhar-foto{width:calc(100% + var(--lado));margin-right:calc(var(--lado) * -1);align-self:flex-end;aspect-ratio:4/4.6;border-radius:40% 0 0 40% / 30% 0 0 30%}
+.olhar-foto img{object-position:50% 30%}
+.curva-olhar{width:min(40vw,520px);right:0;top:46%;opacity:.38}
+
+.numeros{margin-top:1.6rem}
+.numeros strong{font-weight:650}
+.olhar-case{max-width:44ch;font-size:1.05em;color:rgba(248,244,236,.82)}
+
+.frase-palco{display:flex;flex-direction:column;align-items:center;gap:1.6rem;padding:5rem 0 3rem}
+.frase-linha{display:block;width:1.5px;height:56px;background:var(--dourado);transform-origin:50% 0}
+.frase-final{font-family:var(--serifa);font-size:clamp(1.6rem,1.05rem + 1.5vw,2.35rem);line-height:1.25;font-weight:500;max-width:27em;margin:0;text-align:center;text-wrap:balance}
+.frase-final em{font-style:italic;font-weight:400}
+
+/* ---------- 5. Quem sou eu ---------- */
+.quem{padding:3.5rem var(--lado) 2.5rem}
+.quem-grade{display:flex;flex-direction:column;gap:2.5rem}
+.quem-texto .titulo{margin-bottom:2rem}
+.quem-texto strong{color:var(--azul)}
+.quem-foto{order:0;width:80vw;align-self:flex-end;margin-right:calc(var(--lado) * -1);aspect-ratio:4/5;border-radius:120px 0 0 34px}
+.quem-foto img{object-position:50% 35%}
+.curva-quem{width:min(64vw,560px);left:-22vw;top:10%;opacity:.3}
+
+/* ---------- 6. Convite ---------- */
+.convite{padding:1.5rem var(--lado) 4rem;overflow:clip}
+.convite-grade{display:flex;flex-direction:column;gap:2.5rem}
+.convite-foto{width:100%;aspect-ratio:1070/800;border-radius:22px 90px 22px 90px}
+.convite-foto img{object-position:50% 50%}
+.convite-texto .titulo{margin-bottom:1.6rem;max-width:12ch}
+.convite-texto p{font-size:1.08em;max-width:40ch}
+.botao-convite{margin-top:1rem}
+.curva-convite{width:min(72vw,980px);right:0;bottom:0;opacity:.3}
+
+/* ---------- Rodapé ---------- */
+.rodape{background:var(--azul);border-top:1px solid rgba(201,168,120,.35);color:rgba(248,244,236,.72);padding:14px var(--lado);font-size:.75rem;line-height:1.5}
+.rodape-grade{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
+.rodape-logo{width:56px;height:auto;flex:none}
+.rodape address{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;font-style:normal}
+.rodape-links{display:flex;gap:0 16px;margin-left:auto}
+.rodape a{padding-block:6px;color:var(--marfim);text-underline-offset:4px;text-decoration-color:var(--dourado);text-decoration-thickness:1px}
+.rodape a:hover{color:#E4C99D}
+.rodape :focus-visible{outline-color:var(--marfim)}
+
+/* ---------- Privacidade ---------- */
+.pagina-simples .topo{background:rgba(248,244,236,.92)}
+.topo-voltar{font-weight:600;font-size:.92rem}
+.privacidade{padding:calc(var(--topo) + 4rem) var(--lado) 6rem;max-width:calc(46rem + var(--lado) * 2);margin:0 auto}
+.privacidade h1{font-family:var(--serifa);font-size:clamp(2.4rem,1.6rem + 3vw,3.8rem);line-height:1.05;margin-bottom:1.4rem}
+.privacidade h2{font-family:var(--serifa);font-size:1.7rem;margin:2.4rem 0 .6rem}
+.privacidade ul{padding-left:1.2rem}
+
+/* ---------- Telas médias para cima ---------- */
+@media (min-width:700px){
+
+}
+
+@media (min-width:900px){
+  .topo-abrir{display:none!important}
+  .abertura{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(2rem,4vw,4.5rem);padding-top:var(--topo);padding-bottom:1.5rem;min-height:100svh}
+  .abertura-texto{padding:2rem 0 3rem}
+  .abertura-foto{order:0;width:min(38vw,calc((100svh - var(--topo)) * .7));height:calc(100svh - var(--topo) - 3rem);min-height:520px;max-height:860px;margin:0;align-self:center;border-radius:50% 50% 28px 28px / 30% 30% 28px 28px}
+  .curva-abertura{left:-6vw;bottom:-10vw;width:min(46vw,640px)}
+
+  .marca{padding-top:2.5rem;padding-bottom:6rem;--faixa:4.5rem}
+  .marca-cabeca{margin:0 auto;text-align:center}
+  .janelas{flex-direction:row;gap:4.5vw;margin-top:7rem;align-items:stretch}
+  .janela{flex:1 1 0;min-width:0;transition:transform .9s var(--suave)}
+  .janela:hover{transform:translateY(-6px)}
+
+  .olhar{padding-top:8rem;padding-bottom:5rem}
+  .olhar-grade{flex-direction:row;align-items:center;gap:6vw}
+  .olhar-texto{flex:1 1 0;padding-bottom:2rem}
+  .olhar-foto{flex:0 0 46vw;width:auto;align-self:auto;aspect-ratio:4/5.1}
+
+  .quem{padding-top:6rem;padding-bottom:5rem}
+  .quem-grade{flex-direction:row;align-items:center;gap:8vw}
+  .quem-texto{flex:1 1 0}
+  .quem-foto{flex:0 0 31vw;width:auto;margin:0;aspect-ratio:4/5.3;border-radius:46% 46% 30px 120px / 32% 32% 30px 90px}
+  .curva-quem{left:auto;right:-10vw;top:-4rem;width:min(48vw,680px)}
+
+  .convite{padding-top:3rem;padding-bottom:6rem}
+  .convite-grade{flex-direction:row;align-items:center;gap:9vw}
+  .convite-foto{flex:0 0 44vw;width:auto;aspect-ratio:1070/800}
+  .convite-texto{flex:1 1 0}
+}
+@media (max-width:899px){
+  .topo-nav,.topo-whats{display:none}
+  .topo-abrir{display:inline-flex}
+  .empresa-cabeca .titulo{max-width:12ch}
+}
+
+/* ---------- Abertura: estado inicial só com o script ---------- */
+.js .abertura [data-entrada]{opacity:0}
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  .agua::before,.agua::after{animation:none}
+  .janela,.botao,.topo,.topo-nav a{transition:none!important}
+  .js .abertura [data-entrada]{opacity:1}
+}
+
+/* Telas de computador mais baixas: a abertura cabe inteira */
+@media (min-width:900px) and (max-height:820px){
+  .abertura-titulo{font-size:min(10.6cqi,10.5svh,5.4rem)}
+  .abertura-intro{margin-top:1.2rem}
+  .botoes{margin-top:1.4rem}
+}
+
+/* Lista de serviços (telas baixas ou movimento reduzido): foto e texto lado a lado */
+@media (min-width:900px){
+  .modo-lista .trilho{gap:6rem}
+  .modo-lista .painel{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:5vw;align-content:center}
+  .modo-lista .painel-foto{grid-column:1;grid-row:1 / span 3;align-self:center;max-width:none}
+  .modo-lista .painel > :not(.painel-foto){grid-column:2}
+  .modo-lista .painel:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+  .modo-lista .painel:nth-child(even) .painel-foto{grid-column:2}
+  .modo-lista .painel:nth-child(even) > :not(.painel-foto){grid-column:1}
+  .modo-lista .temas{grid-template-columns:1fr 1fr;gap:1.6rem 2.4rem}
+  .modo-lista .temas li{max-width:none}
+}
+@media (max-width:699px){
+  .rodape{padding:10px var(--lado) calc(12px + env(safe-area-inset-bottom))}
+  .rodape address{order:3;width:100%;gap:0 14px}
+  .rodape address a{padding-block:3px}
+}
+
+/* Celular: Prazer, a foto, depois o texto */
+@media (max-width:899px){
+  .quem-grade{gap:0}
+  .quem-texto{display:contents}
+  .quem-texto .titulo{order:0;margin-bottom:1.6rem}
+  .quem-foto{order:1;margin-bottom:2rem;width:100%;margin-right:0;aspect-ratio:4/4.4}
+  .quem-texto p{order:2}
+  .frase-palco{padding:3.5rem 0 2rem}
+}
+
+@media (max-width:1420px){.rodape .direitos{display:none}}
