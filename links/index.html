@@ -92,18 +92,11 @@ a{color:inherit}
 .whats strong{display:block;font-weight:700;text-decoration:underline;text-decoration-color:var(--dourado);text-decoration-thickness:1.5px;text-underline-offset:4px}
 
 .rodape{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(0,52,64,.12);font-size:.78rem;letter-spacing:.04em;color:rgba(0,52,64,.75);text-align:center}
+.rodape-logo{display:inline-flex;padding:3px;border-radius:8px}
 .rodape img{width:38px;height:auto}
+.rodape-site{display:inline-flex;align-items:center;min-height:44px;margin-top:-12px;padding:0 10px;font:600 .92rem/1.2 var(--texto);letter-spacing:.02em;color:var(--azul);text-decoration:underline;text-decoration-color:var(--dourado);text-decoration-thickness:1.5px;text-underline-offset:4px}
 .rodape-linha{white-space:nowrap}
 
-/* Entrada suave: o conteúdo já está visível; só ganha movimento se o navegador animar */
-@media (prefers-reduced-motion:no-preference){
-  .cartoes>*,.whats{animation:subir .9s var(--suave) both}
-  .cartoes>:nth-child(1){animation-delay:.1s}
-  .cartoes>:nth-child(2){animation-delay:.22s}
-  .cartoes>:nth-child(3){animation-delay:.34s}
-  .whats{animation-delay:.46s}
-}
-@keyframes subir{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cartao,.botao::after,.fio-nos circle{transition:none}}
 
 @media (min-width:600px){
@@ -165,7 +158,8 @@ a{color:inherit}
   </div>
 
   <footer class="rodape">
-    <img src="/img/monograma.svg" width="38" height="38" alt="PR Comunica">
+    <a class="rodape-logo" href="https://prcomunica.com.br"><img src="/img/monograma.svg" width="38" height="38" alt="PR Comunica, ir para o site"></a>
+    <a class="rodape-site" href="https://prcomunica.com.br">prcomunica.com.br</a>
     <span class="rodape-linha">Comunicação estratégica · Campanhas · Branding</span>
   </footer>
 </main>
@@ -253,7 +247,7 @@ a{color:inherit}
   iniciar();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(iniciar);
   window.addEventListener('load', iniciar);
-  setTimeout(iniciar, 1100); // depois que os cartões terminam de subir
+  setTimeout(iniciar, 1100); // confere de novo depois que as imagens assentam
   window.addEventListener('scroll', medir, { passive: true });
   var espera;
   window.addEventListener('resize', function () { clearTimeout(espera); espera = setTimeout(iniciar, 150); });
