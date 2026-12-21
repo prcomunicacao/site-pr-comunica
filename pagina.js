@@ -75,6 +75,7 @@
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
   }
+  var navegando = false, navTimer = null, deslizando = false;
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#"]');
     if (!a) return;
@@ -82,6 +83,7 @@
     var alvo = id === '#inicio' ? document.body : document.querySelector(id);
     if (!alvo) return;
     e.preventDefault();
+    navegando = true; clearTimeout(navTimer); navTimer = setTimeout(function () { navegando = false; }, 1800);
     if (lenis) lenis.scrollTo(id === '#inicio' ? 0 : alvo, { offset: id === '#empresa' && modo === 'galeria' ? 0 : -8 });
     else alvo.scrollIntoView({ behavior: reduzido ? 'auto' : 'smooth' });
     var foco = id === '#inicio' ? document.querySelector('h1') : alvo;
@@ -321,6 +323,14 @@
       scrollTrigger: {
         trigger: empresa, start: 'top top', end: function () { return '+=' + dist(); },
         pin: palco, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1,
+        // Subindo: em vez de voltar card por card, desliza rápido até o começo dos serviços
+        onEnterBack: function (self) {
+          if (navegando || deslizando) return;
+          deslizando = true;
+          var fim = function () { deslizando = false; };
+          if (lenis) lenis.scrollTo(self.start, { duration: 0.8, easing: function (t) { return 1 - Math.pow(1 - t, 3); }, lock: true, force: true, onComplete: fim });
+          else { window.scrollTo({ top: self.start, behavior: 'smooth' }); setTimeout(fim, 900); }
+        },
         onUpdate: function (self) {
           palco.querySelectorAll('.marcos circle').forEach(function (c, i) { c.classList.toggle('aceso', self.progress >= i / 3 - 0.02); });
         }
@@ -337,6 +347,7 @@
       try { if (!e.target.matches(':focus-visible')) return; } catch (err) {}
       var alvoX = Math.min(dist(), Math.max(0, pn.offsetLeft - window.innerWidth * 0.08));
       var y = stGaleria.start + (dist() ? alvoX / dist() : 0) * (stGaleria.end - stGaleria.start);
+      navegando = true; clearTimeout(navTimer); navTimer = setTimeout(function () { navegando = false; }, 600);
       if (lenis) lenis.scrollTo(y, { immediate: true }); else window.scrollTo(0, y);
       trilho.scrollLeft = 0;
     };
