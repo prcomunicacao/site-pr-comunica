@@ -235,24 +235,24 @@
   gsap.set(hero.querySelectorAll('[data-entrada]'), { opacity: 1 });
   doc.classList.remove('js');
   gsap.timeline({ defaults: { ease: 'power3.out' } })
-    .fromTo(foto, { opacity: 0, filter: 'blur(12px)', scale: 1.03 }, { opacity: 1, filter: 'blur(0px)', scale: 1, duration: 1.3, clearProps: 'filter' }, 0)
-    .fromTo(palavrasH1, { opacity: 0, y: 14, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1, stagger: 0.07, clearProps: 'filter' }, 0.3)
+    .fromTo(foto, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 1.4, ease: 'power2.out' }, 0)
+    .fromTo(palavrasH1, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1, stagger: 0.07 }, 0.3)
     .fromTo(hero.querySelectorAll('.abertura-intro, .botoes'), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 1, stagger: 0.12 }, 0.8);
 
   /* Títulos por palavra, com foco */
   document.querySelectorAll('[data-palavras]').forEach(function (h) {
     if (hero.contains(h)) return;
-    gsap.fromTo(separar(h), { opacity: 0, y: 14, filter: 'blur(8px)' }, {
-      opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.1, stagger: 0.08, ease: 'power3.out', clearProps: 'filter',
+    gsap.fromTo(separar(h), { opacity: 0, y: 14 }, {
+      opacity: 1, y: 0, duration: 1.1, stagger: 0.08, ease: 'power3.out',
       scrollTrigger: { trigger: h, start: 'top 85%', once: true }
     });
   });
 
-  /* Fotos: do desfoque para a nitidez */
+  /* Fotos: entram com uma leve aproximação (sem desfoque, que parece carregamento) */
   document.querySelectorAll('.moldura, .janela-imagem').forEach(function (fg) {
     if (fg === foto) return;
-    gsap.fromTo(fg, { opacity: 0, filter: 'blur(12px)' }, {
-      opacity: 1, filter: 'blur(0px)', duration: 1.3, ease: 'power2.out', clearProps: 'filter',
+    gsap.fromTo(fg, { opacity: 0, scale: 0.94 }, {
+      opacity: 1, scale: 1, duration: 1.3, ease: 'power2.out',
       scrollTrigger: { trigger: fg, start: 'top 88%', once: true }
     });
   });
