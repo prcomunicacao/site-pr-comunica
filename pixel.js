@@ -1,7 +1,7 @@
 /* Pixel da Meta com consentimento: nada é carregado da Meta antes do "Aceitar".
    Fora do endereço oficial (prévia no computador), os eventos não são enviados. */
 (function () {
-  var ID = '2613655705769169';
+  var ID = '1166750819597516';
   var CHAVE = 'pr-cookies';
   var oficial = /^(www\.)?prcomunica\.com\.br$/.test(location.hostname);
   var ligado = false, aviso = null, escolhaDaSessao = null;
